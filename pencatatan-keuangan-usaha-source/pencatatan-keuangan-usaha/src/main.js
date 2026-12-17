@@ -52,6 +52,7 @@ const BUSINESS_THEMES = {
     heroEnd: '#312E81'
   }
 };
+
 const AVATAR_COLORS = ['#0F766E', '#B45309', '#1D4ED8', '#6D28D9', '#BE123C'];
 const DEFAULT_TARGETS = { ikan: 10000000, beras: 10000000, parkiran: 5000000 };
 const DEFAULT_PRESETS = [
@@ -2620,45 +2621,48 @@ function bindLoginEvents() {
     infoBox.style.display = 'none';
     submitBtn.disabled = true;
 
-    if (state.authMode === 'forgot') {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin
-      });
-      submitBtn.disabled = false;
-      if (error) {
-        errBox.textContent = error.message;
-        errBox.style.display = 'block';
-      } else {
-        infoBox.textContent = 'Link reset kata sandi telah dikirim ke email Anda. Silakan cek kotak masuk / spam.';
-        infoBox.style.display = 'block';
+    try {
+      if (state.authMode === 'forgot') {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin
+        });
+        if (error) {
+          errBox.textContent = error.message;
+          errBox.style.display = 'block';
+        } else {
+          infoBox.textContent = 'Link reset kata sandi telah dikirim ke email Anda. Silakan cek kotak masuk / spam.';
+          infoBox.style.display = 'block';
+        }
+        return;
       }
-      return;
-    }
 
-    if (state.authMode === 'register') {
-      const nama = document.getElementById('login-nama')?.value.trim() || '';
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { data: { nama } }
-      });
-      submitBtn.disabled = false;
-      if (error) {
-        errBox.textContent = error.message;
-        errBox.style.display = 'block';
-      } else if (!data?.session) {
-        infoBox.textContent = 'Pendaftaran berhasil. Silakan cek email untuk konfirmasi lalu masuk.';
-        infoBox.style.display = 'block';
+      if (state.authMode === 'register') {
+        const nama = document.getElementById('login-nama')?.value.trim() || '';
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { data: { nama } }
+        });
+        if (error) {
+          errBox.textContent = error.message;
+          errBox.style.display = 'block';
+        } else if (!data?.session) {
+          infoBox.textContent = 'Pendaftaran berhasil. Silakan cek email untuk konfirmasi lalu masuk.';
+          infoBox.style.display = 'block';
+        }
+        return;
       }
-      return;
-    }
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    submitBtn.disabled = false;
-
-    if (error) {
-      errBox.textContent = 'Email atau kata sandi belum cocok.';
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        errBox.textContent = error.message || 'Email atau kata sandi belum cocok.';
+        errBox.style.display = 'block';
+      }
+    } catch (err) {
+      errBox.textContent = err?.message || 'Gagal menghubungi server login. Cek koneksi atau pengaturan Supabase.';
       errBox.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
     }
   });
 }
