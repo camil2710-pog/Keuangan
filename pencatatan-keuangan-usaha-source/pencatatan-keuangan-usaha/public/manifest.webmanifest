@@ -1,0 +1,19 @@
+{
+  "name": "Keuangan Keluarga — Ikan, Beras, Parkiran",
+  "short_name": "Keuangan Keluarga",
+  "description": "Pencatatan keuangan usaha keluarga: Ikan, Beras, dan Parkiran",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FF6B35",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
