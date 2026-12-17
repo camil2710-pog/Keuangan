@@ -52,7 +52,7 @@ const BUSINESS_THEMES = {
     heroEnd: '#312E81'
   }
 };
-
+const AVATAR_COLORS = ['#0F766E', '#B45309', '#1D4ED8', '#6D28D9', '#BE123C'];
 const DEFAULT_TARGETS = { ikan: 10000000, beras: 10000000, parkiran: 5000000 };
 const DEFAULT_PRESETS = [
   { id: 'p1', label: '🅿️ Setoran Parkir Pagi', usaha: 'parkiran', jenis: 'masuk', jumlah: 200000, catatan: 'Setoran shift pagi' },
